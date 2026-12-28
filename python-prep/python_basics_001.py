@@ -55,3 +55,52 @@ assert electricity_bill(-100)==0
 print("All test cases passed!")
 print(electricity_bill(150))
 
+#4.Calculate income tax using progressive slabs
+#income_tax(income)
+
+def income_tax(income):
+    if income < 0:
+        #raise ValueError("Income cannot be negative")
+        return 0
+
+    if income <= 300000:
+        return 0.0
+
+    elif income <= 700000:
+        return (income - 300000) * 0.05
+
+    elif income <= 1200000:
+        return (400000 * 0.05) + ((income - 700000) * 0.20)
+
+    else:
+        return (400000 * 0.05) + (500000 * 0.20) + ((income - 1200000) * 0.30)
+
+assert income_tax(50000.0) == 0.0
+assert income_tax(500000.0) == 10000.0
+assert income_tax(550000.50) == 12500.025000000001
+assert income_tax(0.0) == 0
+assert income_tax(-50000.0) == 0
+assert income_tax(1100000.0) == 100000.0
+assert income_tax(1500000.0) == 210000.0
+print("All tests passed!")
+
+print(income_tax(550000.50))
+
+
+#5.Validate username and password against given rules
+#is_valid_login(username, password)
+import string
+def is_valid_login(username,password):
+    if username is not "" and len(password)>=8 and any(char.isdigit() for char in password) and any(char in string.punctuation for char in password) and any(char.isupper() for char in password):
+        return True
+    else:
+        return False
+
+assert is_valid_login("","fgsdfusd34e34") == False
+assert is_valid_login("Tej","tejesh567") == False
+assert is_valid_login("","") == False
+assert is_valid_login("tej","tej") == False
+assert is_valid_login("tej","Tej@#_2019tj") == True
+assert is_valid_login("tej","tej@#_2019tj") == False
+
+print(is_valid_login("teju","tej2001tj"))
