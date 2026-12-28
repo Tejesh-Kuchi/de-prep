@@ -127,3 +127,71 @@ assert is_prime(11) == True
 assert is_prime(12) == False
 
 print(is_prime(1))
+
+
+#7 Calculate the sum of numbers from 1 to N
+#sum_to_n(n)
+def sum_to_n(n):
+  
+    if n <=0:
+        return 0
+
+    total = 0
+
+    for i in range(1,n+1):
+        total +=i
+    return total
+
+assert sum_to_n(0)==0
+assert sum_to_n(5)==15
+
+print(sum_to_n(10))
+
+#8 Count the digits in a number
+# count_digits(n)
+
+def count_digits(n):
+    n = abs(n)
+    if n == 0:
+        return 1
+
+    digit = 0
+
+    while n != 0:
+        n = n // 10
+        digit += 1
+
+    return digit
+
+
+assert count_digits(10) == 2
+assert count_digits(0) == 1
+assert count_digits(5555) == 4
+assert count_digits(556) == 3
+
+print(count_digits(-556))
+
+
+#9 Calculate the sum of digits
+#sum_of_digits(n)
+
+
+def sum_of_digits(n):
+    n = abs(n)
+    if n == 0:
+        return 0
+
+    digit = 0
+
+    while n != 0:
+        digit += n % 10
+        n = n // 10
+    return digit
+
+
+assert sum_of_digits(10) == 1
+assert sum_of_digits(0) == 0
+assert sum_of_digits(5555) == 20
+assert sum_of_digits(556) == 16
+
+print(sum_of_digits(-556))
