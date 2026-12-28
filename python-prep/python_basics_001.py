@@ -104,3 +104,26 @@ assert is_valid_login("tej","Tej@#_2019tj") == True
 assert is_valid_login("tej","tej@#_2019tj") == False
 
 print(is_valid_login("teju","tej2001tj"))
+
+#6 Check whether a number is prime
+#is_prime(n)
+
+def is_prime(n):
+    if n<=0 or n==1:
+        return False
+    
+    if n==2:
+        return True
+    
+    for i in range(2,(int((n*0.5)+1))):
+        if n%i ==0:
+            return False
+
+    return True
+
+assert is_prime(1) == False
+assert is_prime(2) == True
+assert is_prime(11) == True
+assert is_prime(12) == False
+
+print(is_prime(1))
