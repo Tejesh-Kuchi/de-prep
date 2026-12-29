@@ -214,3 +214,48 @@ assert rev_of_digits(0)==0
 
 
 print(rev_of_digits(-12345))
+
+
+
+#11 Generate the Fibonacci sequence
+#fibonacci(n)
+
+def fibonacci(n):
+    a=0
+    b=1
+    for i in range(n):
+        a,b=b,a+b
+    return a
+
+assert fibonacci(2)==1
+assert fibonacci(4)==3
+
+print(fibonacci(6))
+
+#12.Find the GCD of two numbers
+#gcd(a, b)
+
+def gcd(a, b):
+
+    a = abs(a)
+    b = abs(b)
+
+    if a == 0:
+        return b
+
+
+    for i in range(min(a, b), 0, -1):
+
+        if a % i == 0 and b % i == 0:
+            return i
+
+    return 0
+
+assert gcd(12, 18) == 6
+assert gcd(20, 30) == 10
+assert gcd(7, 13) == 1
+assert gcd(100, 25) == 25
+assert gcd(0, 10) == 10
+
+print("All tests passed!")
+print(gcd(16,24))
