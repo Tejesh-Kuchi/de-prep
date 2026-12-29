@@ -177,21 +177,40 @@ print(count_digits(-556))
 
 
 def sum_of_digits(n):
+    n=abs(n)
+    total=0
+
+    while n!=0:
+        total+=n%10
+        n=n//10
+    return total    
+
+assert sum_of_digits(1234)==10
+assert sum_of_digits(123)==6
+assert sum_of_digits(0)==0
+
+
+print(sum_of_digits(-12345))
+
+
+#10 Reverse a number without converting it into a string.
+#rev_of_digits(n)
+
+
+def rev_of_digits(n):
+    sign = -1 if n < 0 else 1
     n = abs(n)
-    if n == 0:
-        return 0
+    total=0
 
-    digit = 0
+    while n!=0:
 
-    while n != 0:
-        digit += n % 10
-        n = n // 10
-    return digit
+        total = total*10+n%10
+        n=n//10
+    return total*sign    
+
+assert rev_of_digits(1234)==4321
+assert rev_of_digits(123)==321
+assert rev_of_digits(0)==0
 
 
-assert sum_of_digits(10) == 1
-assert sum_of_digits(0) == 0
-assert sum_of_digits(5555) == 20
-assert sum_of_digits(556) == 16
-
-print(sum_of_digits(-556))
+print(rev_of_digits(-12345))
