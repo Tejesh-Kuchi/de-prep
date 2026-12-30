@@ -258,4 +258,102 @@ assert gcd(100, 25) == 25
 assert gcd(0, 10) == 10
 
 print("All tests passed!")
-print(gcd(16,24))
+print(gcd(2,20))
+
+#13. Find the largest element in a list without max()
+#largest(nums)
+
+def largest(nums):
+
+    if not nums:
+        return None
+
+    largest_num = nums[0]
+
+    for num in nums:
+        if num > largest_num:
+            largest_num = num
+
+    return largest_num
+
+#14.Find the second largest element in a list
+
+def second_largest(nums):
+
+    if len(nums) < 2:
+        return None
+
+    largest_num = float('-inf')
+    second_largest = float('-inf')
+
+    for num in nums:
+
+        if num > largest_num:
+            second_largest = largest_num
+            largest_num = num
+
+        elif num > second_largest and num != largest_num:
+            second_largest = num
+
+    if second_largest == float('-inf'):
+        return None
+
+    return second_largest
+
+print("All tests passed!")
+print(second_largest([2, 3, 5, 6]))
+
+#15 Calculate the sum of all list elements
+# total(nums)
+
+def total(nums):
+    if not nums:
+        return None
+
+    total = 0
+    for num in nums:
+        total+=num
+    return total
+
+assert total([2,3,4]) == 9
+assert total([]) == None
+assert total([-2,-3,-4]) == -9
+assert total([5,-5,5]) == 5
+
+print(total([]))
+
+#16 Separate even and odd numbers into two lists
+# split_even_odd(nums)
+def split_even_odd(nums):
+    even = []
+    odd = []
+    for num in nums:
+        if num%2==0:
+            even.append(num)
+        else:
+            odd.append(num)
+    return even,odd
+
+
+assert split_even_odd([2,3,4,6]) == ([2,4,6],[3])
+assert split_even_odd([7,8,4,6]) == ([8,4,6],[7])
+assert split_even_odd([9,0,5,6]) == ([0,6],[9,5])
+print(split_even_odd([2,3,-3,5,7]))
+
+
+
+def sec_largest(nums):
+    if len(nums) < 2:
+        return None
+
+    largest_num = float('-inf')
+    second_largest = float('-inf')
+    for num in nums:
+        if num>largest_num:
+            second_largest = largest_num
+            largest_num = num
+        elif num>second_largest and num!=largest_num:
+            second_largest = num
+    return second_largest
+
+print(sec_largest([2,3,4,5]))
