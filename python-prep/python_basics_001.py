@@ -342,18 +342,63 @@ print(split_even_odd([2,3,-3,5,7]))
 
 
 
-def sec_largest(nums):
-    if len(nums) < 2:
+#17 Reverse a list without reverse() or slicing
+# reverse_list(nums)
+def reverse_list(nums):
+    if not nums:
         return None
+    reverse_list = []
 
+    for i in range(len(nums)-1,-1,-1):
+        reverse_list.append(nums[i])
+    return reverse_list
+
+assert reverse_list([1,5,6,5]) == [5,6,5,1]
+assert reverse_list([1,3,6,5]) == [5,6,3,1]
+assert reverse_list([]) == None
+
+print(reverse_list([5,1,5,6]))
+
+#18 Find the second-largest distinct element
+#second_largest(nums)
+
+def second_larg(nums):
+    if  len(nums) <2:
+        return None
+    
     largest_num = float('-inf')
-    second_largest = float('-inf')
+    second_num = float('-inf')
+
     for num in nums:
         if num>largest_num:
-            second_largest = largest_num
+            second_num=largest_num
             largest_num = num
-        elif num>second_largest and num!=largest_num:
-            second_largest = num
-    return second_largest
+        elif num>second_num and num!=largest_num:
+            second_num=num
+    return second_num
 
-print(sec_largest([2,3,4,5]))
+assert second_larg([4,1,4]) == 1
+assert second_larg([]) == None
+assert second_larg([8,6,5,4]) == 6
+
+print(second_larg([8,4,6,9]))
+
+#19 Rotate a list to the right by K positions
+# rotate_right(nums, k)
+
+def rotate_right(nums,k):
+    if not nums:
+        return None
+
+    k = k%len(nums)
+
+    for i in range(k):
+        last = nums.pop()
+        nums.insert(0,last)
+    return nums
+
+assert rotate_right([],0)==None
+assert rotate_right([2,5,6,3],1)==[3,2,5,6]
+assert rotate_right([2,5,6,3],2)==[6,3,2,5]
+
+print(rotate_right([1,2,6,8],2))
