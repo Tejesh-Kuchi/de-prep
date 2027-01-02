@@ -402,3 +402,114 @@ assert rotate_right([2,5,6,3],1)==[3,2,5,6]
 assert rotate_right([2,5,6,3],2)==[6,3,2,5]
 
 print(rotate_right([1,2,6,8],2))
+
+
+#20 Remove duplicate elements while preserving order
+# remove_duplicates(items)
+
+def remove_duplicates(items):
+    if not items:
+        return []
+    result  = []
+    for  item in items:
+        if item not in result:
+            result.append(item)
+    return result
+
+assert remove_duplicates([]) == []
+assert remove_duplicates([2,3,2,4]) == [2,3,4]
+assert remove_duplicates([-2,0,-2,3]) == [-2,0,3]
+
+print(remove_duplicates([5,5,4,4,6,78,78,9,0]))
+
+#21 Find common elements between two lists
+#  common_items(a, b)
+
+def common_items(a,b):
+    if not a or not b:
+        return []
+    result = []
+    for item in a:
+        if item in b and item not in result:
+            result.append(item)
+    return result
+
+print(common_items([1,2,3],[1,2,3,4]))
+
+
+assert common_items([],[]) == []
+assert common_items([1,2,3],[3]) == [3] 
+assert common_items([4,4,4,4],[]) == []
+
+#22 Find elements present in one list but not another
+# only_in_first(a, b)
+
+def only_in_first(a, b):
+    if not a:
+        return []
+
+    result_a = []
+
+    for item in a:
+        if item not in b and item not in result_a:
+            result_a.append(item)
+
+    return result_a
+
+
+assert only_in_first([1, 2, 3], [1, 2]) == [3]
+assert only_in_first([1, 2, 3], []) == [1, 2, 3]
+assert only_in_first([], [1, 2]) == []
+assert only_in_first([1, 1, 2, 3], [2]) == [1, 3]
+
+def symmetric_differences(a, b):
+
+
+    result_a = []
+
+
+    for item in a:
+            if item not in b and item not in result_a:
+                result_a.append(item)
+    
+
+    for item in b:
+        if item not in a and item not in result_a:
+            result_a.append(item)
+
+    return result_a
+
+print(symmetric_differences([1,2,3,4],[1,2,3,5]))
+assert symmetric_differences([1, 2, 3, 4], [1, 2, 3, 5]) == [4, 5]
+assert symmetric_differences([1, 2], [3, 4]) == [1, 2, 3, 4]
+assert symmetric_differences([1, 2], [1, 2]) == []
+assert symmetric_differences([], [1, 2]) == [1, 2]
+assert symmetric_differences([1, 1, 2], [2, 3, 3]) == [1, 3]
+assert symmetric_differences([1, 2, 3], []) == [1, 2, 3]
+
+
+#using set
+def symmetric_set(a,b):
+    return list((set(a)) - (set(b)))
+print(symmetric_set([1,2,3,4,8],[1,2,3,4,5,6,7]))
+
+#23 Find missing numbers from a sequence
+# missing_numbers(nums)
+def missing_numbers(nums):
+    if not nums:
+        return []
+
+    result = []
+
+    smallest = min(nums)
+    largest = max(nums)
+
+    for num in range(smallest, largest + 1):
+        if num not in nums:
+            result.append(num)
+    return result
+
+assert missing_numbers([1, 2, 5]) == [3, 4]; assert missing_numbers([1, 2, 3]) == []
+
+print(missing_numbers([1,3,4,5,6,7]))
+
